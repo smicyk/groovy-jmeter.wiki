@@ -54,7 +54,7 @@
 ### Listeners
 
 - [backend](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend) - defines 'Backend Listener' element
-- [aggregate](https://github.com/smicyk/groovy-jmeter/wiki/reference#aggregate) - defines 'Aggregate Report' element
+- [aggregate](https://github.com/smicyk/groovy-jmeter/wiki/reference#user-content-aggregate---defines-aggregate-report-element) - defines 'Aggregate Report' element
 - [summary](https://github.com/smicyk/groovy-jmeter/wiki/reference#summary) - defines 'Summary Report' element
 - [jsrlistener](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrlistener) - defines 'JSR223 Listener' element
 
