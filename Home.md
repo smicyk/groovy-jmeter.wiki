@@ -5,6 +5,8 @@
 ### Group
 
 - [group](https://github.com/smicyk/groovy-jmeter/wiki/reference#group---defines-users-group-thread-group-element) - defines users group ('Thread Group') element
+- [before](https://github.com/smicyk/groovy-jmeter/wiki/reference#before---defines-setup-group-setup-group-element) - defines setup group ('SetUp Group') element
+- [after](https://github.com/smicyk/groovy-jmeter/wiki/reference#after---defines-tear-down-group-teardown-group-element) - defines tear down group ('TearDown Group') element
 
 ### Samplers
 
@@ -76,6 +78,7 @@
 - [extract_css](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_css---defines-css-selector-extractor-element) - defines 'CSS Selector Extractor' element
 - [extract_json](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_json---defines-json-extractor-element) - defines 'JSON Extractor' element
 - [extract_regex](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_regex---defines-regular-expression-extractor-element) - defines 'Regular Expression Extractor' element
+- [extract_xpath](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_xpath---defines-xpath2-extractor-element) - defines 'XPath2 Extractor' element
 
 ### Postprocessors
 
@@ -87,8 +90,15 @@
 
 ### Timers
 
-- [timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#timer---defines-constant-timer-element) - defines 'Constant Timer' element
-- [uniform](https://github.com/smicyk/groovy-jmeter/wiki/reference#uniform---defines-uniform-timer-element) - defines 'Uniform Timer' element<
+- [timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#timer---defines-timer-element) - defines 'Timer' element
+- [constant_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#constant_timer---defines-constant-timer-element) - defines 'Constant Timer' element
+- [uniform_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#uniform_timer---defines-uniform-timer-element) - defines 'Uniform Timer' element<
+- [poisson_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#poisson_timer---defines-poisson-random-timer-element) - defines 'Poisson Random Timer' element
+- [gaussian_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#gaussian_timer---defines-gaussian-random-timer-element) - defines 'Gaussian Random Timer' element
+- [throughput](https://github.com/smicyk/groovy-jmeter/wiki/reference#throughput---defines-throughput-element) - defines 'Throughput' element
+- [constant_throughput](https://github.com/smicyk/groovy-jmeter/wiki/reference#constant_throughput---defines-constant-throughput-timer-element) - defines 'Constant Throughput Timer' element
+- [precise_throughput](https://github.com/smicyk/groovy-jmeter/wiki/reference#precise_throughput---defines-precise-throughput-timer-element) - defines 'Precise Throughput Timer' element
+- [synchronizing_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#synchronizing_timer---defines-synchronizing-timer-element) - defines 'Synchronizing Timer' element
 - [jsrtimer](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrtimer---defines-jsr223-timer-element) - defines 'JSR223 Timer' element
 
 ### Others

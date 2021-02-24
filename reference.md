@@ -1,4 +1,21 @@
-#### [aggregate](#aggregate) - defines 'Aggregate Report' element
+#### [after](#after) - defines tear down group ('TearDown Group') element
+```groovy
+after (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    users: integer (1)                                [1..9223372036854775807]
+    rampUp: integer (1)                               [1..9223372036854775807]
+    delayedStart: boolean                             
+    scheduler: boolean                                
+    duration: integer                                 [0..9223372036854775807]
+    loops: integer (1)                                [1..9223372036854775807]
+    forever: boolean                                  
+    onError: string ('continue')                      [continue, start_next, stop_user, stop_test, stop_now]
+) {
+}
+```
+#### [aggregate](#aggregate) - Defines 'Aggregate Report' element
 ```groovy
 aggregate (
     enabled: boolean (true)                           
@@ -168,7 +185,24 @@ backend (
 ) {
 }
 ```
-#### [body](#body) - defines body for 'HTTP Request' sampler
+#### [before](#before) - Defines setup group ('SetUp Group') element
+```groovy
+before (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    users: integer (1)                                [1..9223372036854775807]
+    rampUp: integer (1)                               [1..9223372036854775807]
+    delayedStart: boolean                             
+    scheduler: boolean                                
+    duration: integer                                 [0..9223372036854775807]
+    loops: integer (1)                                [1..9223372036854775807]
+    forever: boolean                                  
+    onError: string ('continue')                      [continue, start_next, stop_user, stop_test, stop_now]
+) {
+}
+```
+#### [body](#body) - Defines body for 'HTTP Request' sampler
 ```groovy
 body (
     file: string                                      
@@ -210,13 +244,24 @@ check_size (
 ) {
 }
 ```
-#### [timer](#timer) - defines 'Constant Timer' element
+#### [constant_throughput](#constant_throughput) - defines 'Constant Throughput Timer' element
 ```groovy
-timer (
+constant_throughput (
     enabled: boolean (true)                           
-    comments: string                                  
     name: string                                      
-    delay: integer ('300')                            [0..9223372036854775807]
+    comments: string                                  
+    target: double                                    [0..9223372036854775807]
+    basedOn: string ('user')                          [user, all_users, all_users_shared, all_users_in_group, all_users_in_group_shared]
+) {
+}
+```
+#### [constant_timer](#constant_timer) - defines 'Constant Timer' element
+```groovy
+constant_timer (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    delay: long (300)                                 [0..9223372036854775807]
 ) {
 }
 ```
@@ -228,7 +273,6 @@ cookie (
     domain: string                                    
     name: string                                      
     value: string                                     
-    domain: string                                    
     expires: integer                                  [0..9223372036854775807]
 ) {
 }
@@ -476,7 +520,18 @@ for_each (
 ) {
 }
 ```
-#### [group](#group) - defines users group ('Thread Group') element
+#### [gaussian_timer](#gaussian_timer) - defines 'Gaussian Random Timer' element
+```groovy
+gaussian_timer (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    delay: long (100)                                 [0..9223372036854775807]
+    range: double (300.0)                             [0..9223372036854775807]
+) {
+}
+```
+#### [group](#group) - Defines users group ('Thread Group') element
 ```groovy
 group (
     enabled: boolean (true)                           
@@ -490,6 +545,7 @@ group (
     duration: integer                                 [0..9223372036854775807]
     loops: integer (1)                                [1..9223372036854775807]
     forever: boolean                                  
+    onError: string ('continue')                      [continue, start_next, stop_user, stop_test, stop_now]
 ) {
 }
 ```
@@ -713,6 +769,34 @@ plan (
 ) {
 }
 ```
+#### [poisson_timer](#poisson_timer) - defines 'Poisson Random Timer' element
+```groovy
+poisson_timer (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    delay: long (300)                                 [0..9223372036854775807]
+    range: double (100.0)                             [0..9223372036854775807]
+) {
+}
+```
+#### [precise_throughput](#precise_throughput) - defines 'Precise Throughput Timer' element
+```groovy
+precise_throughput (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    target: double (100.0)                            [0..9223372036854775807]
+    period: integer (3600)                            [0..9223372036854775807]
+    duration: long (3600)                             [0..9223372036854775807]
+    batchUsers: integer (1)                           [0..9223372036854775807]
+    batchDelay: integer                               [0..9223372036854775807]
+    samples: integer (10000)                          [0..9223372036854775807]
+    percents: double (1.0)                            [0..9223372036854775807]
+    seed: long                                        [0..9223372036854775807]
+) {
+}
+```
 #### [random](#random) - defines 'Random Variable' config element
 ```groovy
 random (
@@ -803,25 +887,56 @@ summary (
 ) {
 }
 ```
+#### [synchronizing_timer](#synchronizing_timer) - Defines 'Synchronizing Timer' element
+```groovy
+synchronizing_timer (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    users: integer                                    [0..9223372036854775807]
+    timeout: long                                     [0..9223372036854775807]
+) {
+}
+```
+#### [throughput](#throughput) - defines 'Throughput' element
+```groovy
+throughput (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    type: string                                      [constant, precise]
+) {
+}
+```
+#### [timer](#timer) - defines 'Timer' element
+```groovy
+timer (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    type: string                                      [constant, uniform, gaussian, poisson, synchronizing]
+) {
+}
+```
 #### [transaction](#transaction) - defines 'Transaction' controller
 ```groovy
 transaction (
     enabled: boolean (true)                           
-    comments: string                                  
     name: string                                      
+    comments: string                                  
     timers: boolean                                   
     generate: boolean                                 
 ) {
 }
 ```
-#### [uniform](#uniform) - defines 'Uniform Timer' element<
+#### [uniform_timer](#uniform_timer) - defines 'Uniform Timer' element
 ```groovy
-uniform (
+uniform_timer (
     enabled: boolean (true)                           
-    comments: string                                  
     name: string                                      
-    delay: integer ('1000')                           [0..9223372036854775807]
-    range: integer ('100')                            [0..9223372036854775807]
+    comments: string                                  
+    delay: long (1000)                                [0..9223372036854775807]
+    range: double (100.0)                             [0..9223372036854775807]
 ) {
 }
 ```
@@ -838,9 +953,25 @@ variable (
 ```groovy
 variables (
     enabled: boolean (true)                           
-    comments: string                                  
     name: string                                      
+    comments: string                                  
     values: map                                       
+) {
+}
+```
+#### [extract_xpath](#extract_xpath) - defines 'XPath2 Extractor' element
+```groovy
+extract_xpath (
+    enabled: boolean (true)                           
+    name: string                                      
+    comments: string                                  
+    applyTo: string ('parent')                        [parent, all, children, variable]
+    defaultValue: string                              
+    match: integer                                    [0..9223372036854775807]
+    variable: string                                  
+    expression: string                                
+    namespaces: string                                
+    fragment: boolean                                 
 ) {
 }
 ```
