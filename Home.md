@@ -109,4 +109,5 @@
 - [body](https://github.com/smicyk/groovy-jmeter/wiki/reference#body---defines-body-for-http-request-sampler) - defines body for 'HTTP Request' sampler
 - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#arguments---defines-user-variables-element-inside-a-test-plan) - defines user variables element inside a test plan
 - [argument](https://github.com/smicyk/groovy-jmeter/wiki/reference#argument---defines-single-user-variable-in-arguments) - defines single user variable in arguments
-
+- [file](https://github.com/smicyk/groovy-jmeter/wiki/reference#file---defines-single-file-upload-for-http-request-sampler) - defines single file upload for 'HTTP Request' sampler
+- [files](https://github.com/smicyk/groovy-jmeter/wiki/reference#files---defines-files-upload-for-http-request-sampler) - Defines files upload for 'HTTP Request' sampler

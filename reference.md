@@ -6,8 +6,9 @@ after (
     comments: string                                  
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
-    delayedStart: boolean                             
+    keepUser: boolean (true)                          
     scheduler: boolean                                
+    delay: integer                                    [0..9223372036854775807]
     duration: integer                                 [0..9223372036854775807]
     loops: integer (1)                                [1..9223372036854775807]
     forever: boolean                                  
@@ -193,8 +194,9 @@ before (
     comments: string                                  
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
-    delayedStart: boolean                             
+    keepUser: boolean (true)                          
     scheduler: boolean                                
+    delay: integer                                    [0..9223372036854775807]
     duration: integer                                 [0..9223372036854775807]
     loops: integer (1)                                [1..9223372036854775807]
     forever: boolean                                  
@@ -220,6 +222,7 @@ cache (
     clearEachIteration: boolean                       
     useExpires: boolean (true)                        
     maxSize: integer (5000)                           [0..9223372036854775807]
+    useUserConfig: boolean                            
 ) {
 }
 ```
@@ -283,8 +286,9 @@ cookies (
     enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
-    clearEachIteration: boolean (true)                
-    policy: string ('standard')                       [standard, compatibility, netscape, standard-strict, best-match, default, ignoreCookies]
+    clearEachIteration: boolean (true) 
+    policy: string ('standard')                       [standard, compatibility, netscape, standard-strict, best-match, rfc2109, rfc2965, default, ignoreCookies]
+    useUserConfig: boolean
 ) {
 }
 ```
@@ -494,6 +498,20 @@ execute_while (
 ) {
 }
 ```
+#### [file](#file) - defines single file upload for 'HTTP Request' sampler
+```groovy
+file (
+    file: string                                      
+    name: object                                      
+    type: boolean                                     
+) {
+}
+```
+#### [files](#files) - defines files upload for 'HTTP Request' sampler
+```groovy
+files {
+}
+```
 #### [flow](#flow) - defines 'Flow Control Action' sampler
 ```groovy
 flow (
@@ -540,6 +558,7 @@ group (
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
     delayedStart: boolean                             
+    keepUser: boolean (true)                          
     scheduler: boolean                                
     delay: integer                                    [0..9223372036854775807]
     duration: integer                                 [0..9223372036854775807]
@@ -766,6 +785,7 @@ plan (
     serialized: boolean                               
     functionalMode: boolean                           
     tearDownOnShutdown: boolean                       
+    classpath: string                                 
 ) {
 }
 ```
