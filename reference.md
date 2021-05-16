@@ -1,9 +1,9 @@
 #### [after](#after) - defines tear down group ('TearDown Group') element
 ```groovy
 after (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
     keepUser: boolean (true)                          
@@ -16,12 +16,12 @@ after (
 ) {
 }
 ```
-#### [aggregate](#aggregate) - Defines 'Aggregate Report' element
+#### [aggregate](#aggregate) - defines 'Aggregate Report' element
 ```groovy
 aggregate (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     file: string                                      
 ) {
 }
@@ -29,20 +29,20 @@ aggregate (
 #### [ajp](#ajp) - defines 'AJP Request' sampler
 ```groovy
 ajp (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
-    path: string                                      
-    multipart: boolean                                
-    encoding: string                                  
+    enabled: boolean (true)                           
     port: integer                                     [1..65535]
-    keepAlive: boolean (true)                         
+    multipart: boolean                                
     browserCompatibleMultipart: boolean               
     domain: string                                    
-    protocol: string                                  
+    encoding: string                                  
     autoRedirects: boolean                            
-    method: string                                    
     followRedirects: boolean (true)                   
+    path: string                                      
+    protocol: string                                  
+    keepAlive: boolean (true)                         
+    method: string                                    
     downloadEmbeddedResources: boolean                
     embeddedConcurrent: boolean                       
     embeddedConcurrentDownloads: integer (6)          
@@ -69,20 +69,20 @@ arguments (
 #### [assert_duration](#assert_duration) - defines 'Duration Assertion' element
 ```groovy
 assert_duration (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('all')                           [all, parent, children, variable]
-    duration: integer                                 [0..9223372036854775807]
+    duration: long                                    [0..9223372036854775807]
 ) {
 }
 ```
 #### [assert_json](#assert_json) - defines 'JSON Assertion' element
 ```groovy
 assert_json (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     jpath: string ('$.')                              
     assertValue: boolean                              
     assertAsRegex: boolean (true)                     
@@ -95,9 +95,9 @@ assert_json (
 #### [assert_md5hex](#assert_md5hex) - defines 'MD5Hex Assertion' element
 ```groovy
 assert_md5hex (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     value: string                                     
 ) {
 }
@@ -105,9 +105,9 @@ assert_md5hex (
 #### [assert_response](#assert_response) - defines 'Response Assertion' element
 ```groovy
 assert_response (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('all')                           [all, parent, children, variable]
     variable: string                                  
     field: string ('response_data')                   [response_data, response_document, response_code, response_message, response_headers, request_data, request_headers, url]
@@ -122,23 +122,23 @@ assert_response (
 #### [assert_size](#assert_size) - defines 'Size Assertion' element
 ```groovy
 assert_size (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('all')                           [all, parent, children, variable]
     variable: string                                  
     field: string ('response_data')                   [response_data, response_body, response_code, response_message, response_headers]
     rule: string ('eq')                               [contains, matches, equals, substring]
-    size: integer                                     [0..9223372036854775807]
+    size: long                                        [0..9223372036854775807]
 ) {
 }
 ```
 #### [assert_xpath](#assert_xpath) - defines 'XPath Assertion' element
 ```groovy
 assert_xpath (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('all')                           [all, parent, children, variable]
     variable: string                                  
     xpath: string ('/')                               
@@ -169,29 +169,31 @@ authorization (
 #### [authorizations](#authorizations) - defines 'Authorization' config element
 ```groovy
 authorizations (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    clearEachIteration: boolean                       
+    useUserConfig: boolean                            
 ) {
 }
 ```
 #### [backend](#backend) - defines 'Backend Listener' element
 ```groovy
 backend (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     classname: string ('org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient')
-    queueSize: integer ('5000')                       [1..9223372036854775807]
+    queueSize: integer (5000)                         [1..9223372036854775807]
 ) {
 }
 ```
-#### [before](#before) - Defines setup group ('SetUp Group') element
+#### [before](#before) - defines setup group ('SetUp Group') element
 ```groovy
 before (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
     keepUser: boolean (true)                          
@@ -204,7 +206,7 @@ before (
 ) {
 }
 ```
-#### [body](#body) - Defines body for 'HTTP Request' sampler
+#### [body](#body) - defines body for 'HTTP Request' sampler
 ```groovy
 body (
     file: string                                      
@@ -216,9 +218,9 @@ body (
 #### [cache](#cache) - defines 'HTTP Cache Manager' config element
 ```groovy
 cache (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     clearEachIteration: boolean                       
     useExpires: boolean (true)                        
     maxSize: integer (5000)                           [0..9223372036854775807]
@@ -250,9 +252,9 @@ check_size (
 #### [constant_throughput](#constant_throughput) - defines 'Constant Throughput Timer' element
 ```groovy
 constant_throughput (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     target: double                                    [0..9223372036854775807]
     basedOn: string ('user')                          [user, all_users, all_users_shared, all_users_in_group, all_users_in_group_shared]
 ) {
@@ -261,9 +263,9 @@ constant_throughput (
 #### [constant_timer](#constant_timer) - defines 'Constant Timer' element
 ```groovy
 constant_timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     delay: long (300)                                 [0..9223372036854775807]
 ) {
 }
@@ -283,21 +285,21 @@ cookie (
 #### [cookies](#cookies) - defines 'HTTP Cookie Manager' config element
 ```groovy
 cookies (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
-    clearEachIteration: boolean (true) 
+    enabled: boolean (true)                           
+    clearEachIteration: boolean                       
     policy: string ('standard')                       [standard, compatibility, netscape, standard-strict, best-match, rfc2109, rfc2965, default, ignoreCookies]
-    useUserConfig: boolean
+    useUserConfig: boolean                            
 ) {
 }
 ```
 #### [counter](#counter) - defines 'Counter' config element
 ```groovy
 counter (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     perUser: boolean                                  
     reset: boolean                                    
     start: integer                                    
@@ -311,9 +313,9 @@ counter (
 #### [extract_css](#extract_css) - defines 'CSS Selector Extractor' element
 ```groovy
 extract_css (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('parent')                        [parent, all, children, variable]
     useEmptyValue: boolean                            
     defaultValue: string                              
@@ -328,9 +330,9 @@ extract_css (
 #### [csv](#csv) - defines 'CSV Data Set Config' config element
 ```groovy
 csv (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     ignoreFirstLine: boolean                          
     allowQuotedData: boolean                          
     recycle: boolean (true)                           
@@ -346,9 +348,9 @@ csv (
 #### [debug](#debug) - defines 'Debug' sampler
 ```groovy
 debug (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     displayJMeterProperties: boolean                  
     displayJMeterVariables: boolean                   
     displaySystemProperties: boolean                  
@@ -358,9 +360,9 @@ debug (
 #### [defaults](#defaults) - defines 'HTTP Request Defaults' config element
 ```groovy
 defaults (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     protocol: string ('http')                         
     domain: string                                    
     port: integer (80)                                
@@ -385,12 +387,36 @@ defaults (
 ) {
 }
 ```
+#### [dns](#dns) - defines 'DNS Cache Manager' element
+```groovy
+dns (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    clearEachIteration: boolean                       
+    useSystem: boolean (true)                         
+    servers: string                                   
+    values: map                                       
+) {
+}
+```
+#### [host](#host) - defines static table host
+```groovy
+host (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    name: string                                      
+    address: string                                   
+) {
+}
+```
 #### [execute](#execute) - defines generic execution controller (includes 'If', 'While', 'Once Only' and others)
 ```groovy
 execute (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     type: string                                      [if, while, once, interleave, random, order, percent, total, runtime, switch]
 ) {
 }
@@ -398,9 +424,9 @@ execute (
 #### [execute_if](#execute_if) - defines 'If' controller
 ```groovy
 execute_if (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     condition: string                                 
     useExpression: boolean (true)                     
     evaluateAll: boolean                              
@@ -410,9 +436,9 @@ execute_if (
 #### [execute_interleave](#execute_interleave) - defines 'Interleave' controller
 ```groovy
 execute_interleave (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     ignore: boolean                                   
     acrossUsers: boolean                              
 ) {
@@ -421,27 +447,27 @@ execute_interleave (
 #### [execute_once](#execute_once) - defines 'Once Only' controller
 ```groovy
 execute_once (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
 ) {
 }
 ```
 #### [execute_order](#execute_order) - defines 'Random Order' controller
 ```groovy
 execute_order (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
 ) {
 }
 ```
 #### [execute_percent](#execute_percent) - defines 'Throughput (Percent)' controller
 ```groovy
 execute_percent (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     percent: integer (100)                            [0..100]
     perUser: boolean                                  
 ) {
@@ -450,9 +476,9 @@ execute_percent (
 #### [execute_random](#execute_random) - defines 'Random' controller
 ```groovy
 execute_random (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     ignore: boolean                                   
 ) {
 }
@@ -460,9 +486,9 @@ execute_random (
 #### [execute_runtime](#execute_runtime) - defines 'Runtime' controller
 ```groovy
 execute_runtime (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     runtime: integer (1)                              [0..9223372036854775807]
 ) {
 }
@@ -470,9 +496,9 @@ execute_runtime (
 #### [execute_switch](#execute_switch) - defines 'Switch' controller
 ```groovy
 execute_switch (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     value: string ('0')                               
 ) {
 }
@@ -480,9 +506,9 @@ execute_switch (
 #### [execute_total](#execute_total) - defines 'Throughput (Total)' controller
 ```groovy
 execute_total (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     total: integer (1)                                [0..9223372036854775807]
     perUser: boolean                                  
 ) {
@@ -491,9 +517,9 @@ execute_total (
 #### [execute_while](#execute_while) - defines 'While' controller
 ```groovy
 execute_while (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     condition: string                                 
 ) {
 }
@@ -509,15 +535,16 @@ file (
 ```
 #### [files](#files) - defines files upload for 'HTTP Request' sampler
 ```groovy
-files {
+files (
+) {
 }
 ```
 #### [flow](#flow) - defines 'Flow Control Action' sampler
 ```groovy
 flow (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     action: string ('pause')                          [pause, stop, stop_now, restart_next_loop, start_next, break]
     target: string ('current')                        [current, all]
     duration: integer ('0')                           [0..9223372036854775807]
@@ -527,9 +554,9 @@ flow (
 #### [for_each](#for_each) - defines 'ForEach' controller
 ```groovy
 for_each (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     in: string                                        
     out: string                                       
     separator: boolean (true)                         
@@ -541,20 +568,20 @@ for_each (
 #### [gaussian_timer](#gaussian_timer) - defines 'Gaussian Random Timer' element
 ```groovy
 gaussian_timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     delay: long (100)                                 [0..9223372036854775807]
     range: double (300.0)                             [0..9223372036854775807]
 ) {
 }
 ```
-#### [group](#group) - Defines users group ('Thread Group') element
+#### [group](#group) - defines users group ('Thread Group') element
 ```groovy
 group (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     users: integer (1)                                [1..9223372036854775807]
     rampUp: integer (1)                               [1..9223372036854775807]
     delayedStart: boolean                             
@@ -579,9 +606,9 @@ header (
 #### [headers](#headers) - defines 'HTTP Header Manager' config element
 ```groovy
 headers (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     values: map                                       
 ) {
 }
@@ -589,20 +616,20 @@ headers (
 #### [http](#http) - defines 'HTTP Request' sampler
 ```groovy
 http (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
-    path: string                                      
-    multipart: boolean                                
-    encoding: string                                  
+    enabled: boolean (true)                           
     port: integer                                     [1..65535]
-    keepAlive: boolean (true)                         
+    multipart: boolean                                
     browserCompatibleMultipart: boolean               
     domain: string                                    
-    protocol: string                                  
+    encoding: string                                  
     autoRedirects: boolean                            
-    method: string                                    
     followRedirects: boolean (true)                   
+    path: string                                      
+    protocol: string                                  
+    keepAlive: boolean (true)                         
+    method: string                                    
     impl: string                                      
     connectTimeout: string                            
     responseTimeout: string                           
@@ -624,9 +651,9 @@ http (
 #### [include](#include) - defines 'Include' controller
 ```groovy
 include (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     file: string                                      
 ) {
 }
@@ -638,12 +665,174 @@ insert (
 ) {
 }
 ```
+#### [jdbc](#jdbc) - defines 'JDBC Config' or 'JDBC Request' element
+```groovy
+jdbc (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    datasource: string                                
+    use: string                                       
+) {
+}
+```
+#### [autocommit](#autocommit) - defines autocommit 'JDBC Request' sampler
+```groovy
+autocommit (
+    value: boolean (true)                             
+) {
+}
+```
+#### [callable](#callable) - defines query properties part of 'JDBC Request' sampler (callable type)
+```groovy
+callable (
+    limit: long                                       [0..9223372036854775807]
+    timeout: long                                     [0..9223372036854775807]
+    result: string                                    
+    variables: list                                   
+    file: string                                      
+    inline: string                                    
+) {
+}
+```
+#### [commit](#commit) - defines commit 'JDBC Request' sampler
+```groovy
+commit (
+) {
+}
+```
+#### [jdbc_config](#jdbc_config) - defines 'JDBC Config' element
+```groovy
+jdbc_config (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    datasource: string                                
+) {
+}
+```
+#### [connection](#connection) - defines 'JDBC Connection' element
+```groovy
+connection (
+    url: string                                       
+    driver: string                                    
+    username: string                                  
+    password: string                                  
+    properties: map                                   
+) {
+}
+```
+#### [execute](#execute) - defines query properties part of 'JDBC Request' sampler (update and prepared update type)
+```groovy
+execute (
+    prepared: boolean (true)                          
+    limit: long                                       [0..9223372036854775807]
+    timeout: long                                     [0..9223372036854775807]
+    result: string                                    
+    variables: list                                   
+    file: string                                      
+    inline: string                                    
+) {
+}
+```
+#### [init](#init) - defines 'JDBC Init' element
+```groovy
+init (
+    inline: list                                      
+    file: string                                      
+) {
+}
+```
+#### [param](#param) - defines JDBC Query paratemter
+```groovy
+param (
+    value: object                                     
+    type: string                                      
+) {
+}
+```
+#### [params](#params) - defines JDBC Query parameters
+```groovy
+params (
+) {
+}
+```
+#### [pool](#pool) - defines 'JDBC Pool' element
+```groovy
+pool (
+    connections: long                                 
+    wait: long (10000)                                
+    eviction: long (60000)                            
+    autocommit: boolean (true)                        
+    isolation: string ('DEFAULT')                     [DEFAULT, TRANSACTION_NONE, TRANSACTION_READ_UNCOMMITTED, TRANSACTION_READ_UNCOMMITTED, TRANSACTION_SERIALIZABLE, TRANSACTION_REPEATABLE_READ]
+    preinit: boolean                                  
+) {
+}
+```
+#### [jdbc_postprocessor](#jdbc_postprocessor) - defines 'JDBC PostProcessor' element
+```groovy
+jdbc_postprocessor (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    use: string                                       
+) {
+}
+```
+#### [jdbc_preprocessor](#jdbc_preprocessor) - defines 'JDBC PreProcessor' element
+```groovy
+jdbc_preprocessor (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    use: string                                       
+) {
+}
+```
+#### [query](#query) - defines query properties part of 'JDBC Request' sampler (select and prepared update
+```groovy
+query (
+    prepared: boolean (true)                          
+    limit: long                                       [0..9223372036854775807]
+    timeout: long                                     [0..9223372036854775807]
+    result: string                                    
+    variables: list                                   
+    file: string                                      
+    inline: string                                    
+) {
+}
+```
+#### [jdbc_request](#jdbc_request) - defines 'JDBC Request' sampler
+```groovy
+jdbc_request (
+    comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
+    use: string                                       
+) {
+}
+```
+#### [rollback](#rollback) - defines rollback 'JDBC Request' sampler
+```groovy
+rollback (
+) {
+}
+```
+#### [validation](#validation) - defines 'JDBC Validation' element
+```groovy
+validation (
+    idle: boolean (true)                              
+    timeout: long (5000)                              
+    query: string                                     
+) {
+}
+```
 #### [extract_json](#extract_json) - defines 'JSON Extractor' element
 ```groovy
 extract_json (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('parent')                        [parent, all, children, variable]
     defaultValues: string                             
     matches: integer ([1])                            [1..9223372036854775807]
@@ -656,12 +845,12 @@ extract_json (
 #### [jsrassertion](#jsrassertion) - defines 'JSR223 Assertion' element
 ```groovy
 jsrassertion (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -670,12 +859,12 @@ jsrassertion (
 #### [jsrlistener](#jsrlistener) - defines 'JSR223 Listener' element
 ```groovy
 jsrlistener (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -684,12 +873,12 @@ jsrlistener (
 #### [jsrpostprocessor](#jsrpostprocessor) - defines 'JSR223 PostProcessor' element
 ```groovy
 jsrpostprocessor (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -698,12 +887,12 @@ jsrpostprocessor (
 #### [jsrpreprocessor](#jsrpreprocessor) - defines 'JSR223 PreProcessor' element
 ```groovy
 jsrpreprocessor (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -712,12 +901,12 @@ jsrpreprocessor (
 #### [jsrsampler](#jsrsampler) - defines 'JSR223' sampler
 ```groovy
 jsrsampler (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -726,12 +915,12 @@ jsrsampler (
 #### [jsrtimer](#jsrtimer) - defines 'JSR223 Timer' element
 ```groovy
 jsrtimer (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
+    cacheKey: boolean (true)                          
     language: string ('groovy')                       [groovy]
     inline: string                                    
-    cacheKey: boolean (true)                          
     file: string                                      
     parameters: string                                
 ) {
@@ -740,9 +929,9 @@ jsrtimer (
 #### [login](#login) - defines 'Login Config Element' config element
 ```groovy
 login (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     username: string                                  
     password: string                                  
 ) {
@@ -751,9 +940,9 @@ login (
 #### [loop](#loop) - defines 'Loop' controller
 ```groovy
 loop (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     count: integer (1)                                [1..9223372036854775807]
     forever: boolean                                  
 ) {
@@ -779,9 +968,9 @@ params (
 #### [plan](#plan) - defines 'Test Plan' element
 ```groovy
 plan (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     serialized: boolean                               
     functionalMode: boolean                           
     tearDownOnShutdown: boolean                       
@@ -792,9 +981,9 @@ plan (
 #### [poisson_timer](#poisson_timer) - defines 'Poisson Random Timer' element
 ```groovy
 poisson_timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     delay: long (300)                                 [0..9223372036854775807]
     range: double (100.0)                             [0..9223372036854775807]
 ) {
@@ -803,9 +992,9 @@ poisson_timer (
 #### [precise_throughput](#precise_throughput) - defines 'Precise Throughput Timer' element
 ```groovy
 precise_throughput (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     target: double (100.0)                            [0..9223372036854775807]
     period: integer (3600)                            [0..9223372036854775807]
     duration: long (3600)                             [0..9223372036854775807]
@@ -820,9 +1009,9 @@ precise_throughput (
 #### [random](#random) - defines 'Random Variable' config element
 ```groovy
 random (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     perUser: boolean (true)                           
     minimum: integer                                  
     maximum: integer (2147483647)                     
@@ -835,9 +1024,9 @@ random (
 #### [extract_regex](#extract_regex) - defines 'Regular Expression Extractor' element
 ```groovy
 extract_regex (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     applyTo: string ('parent')                        [parent, all, children, variable]
     field: string ('response_body')                   [response_body, response_unescaped, response_document, response_headers, response_code, response_message, request_headers, url]
     useEmptyValue: boolean                            
@@ -852,28 +1041,28 @@ extract_regex (
 #### [section](#section) - defines 'Critical Section' controller
 ```groovy
 section (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     lock: string ('global_lock')                      
 ) {
 }
 ```
-#### [simple](#simple) - defines 'Simple' controller
+#### [simple](#simple) - defines 'Loop' controller
 ```groovy
 simple (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
 ) {
 }
 ```
 #### [summary](#summary) - defines 'Summary Report' element
 ```groovy
 summary (
-    enabled: boolean (true)                           
     comments: string                                  
     name: string                                      
+    enabled: boolean (true)                           
     file: string                                      
     errorsOnly: boolean                               
     successesOnly: boolean                            
@@ -907,12 +1096,12 @@ summary (
 ) {
 }
 ```
-#### [synchronizing_timer](#synchronizing_timer) - Defines 'Synchronizing Timer' element
+#### [synchronizing_timer](#synchronizing_timer) - defines 'Synchronizing Timer' element
 ```groovy
 synchronizing_timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     users: integer                                    [0..9223372036854775807]
     timeout: long                                     [0..9223372036854775807]
 ) {
@@ -921,9 +1110,9 @@ synchronizing_timer (
 #### [throughput](#throughput) - defines 'Throughput' element
 ```groovy
 throughput (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     type: string                                      [constant, precise]
 ) {
 }
@@ -931,9 +1120,9 @@ throughput (
 #### [timer](#timer) - defines 'Timer' element
 ```groovy
 timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     type: string                                      [constant, uniform, gaussian, poisson, synchronizing]
 ) {
 }
@@ -941,9 +1130,9 @@ timer (
 #### [transaction](#transaction) - defines 'Transaction' controller
 ```groovy
 transaction (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     timers: boolean                                   
     generate: boolean                                 
 ) {
@@ -952,9 +1141,9 @@ transaction (
 #### [uniform_timer](#uniform_timer) - defines 'Uniform Timer' element
 ```groovy
 uniform_timer (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     delay: long (1000)                                [0..9223372036854775807]
     range: double (100.0)                             [0..9223372036854775807]
 ) {
@@ -972,9 +1161,9 @@ variable (
 #### [variables](#variables) - defines 'User Defined Variables' config element
 ```groovy
 variables (
-    enabled: boolean (true)                           
-    name: string                                      
     comments: string                                  
+    name: string                                      
+    enabled: boolean (true)                           
     values: map                                       
 ) {
 }
@@ -982,16 +1171,16 @@ variables (
 #### [extract_xpath](#extract_xpath) - defines 'XPath2 Extractor' element
 ```groovy
 extract_xpath (
-    enabled: boolean (true)                           
-    name: string                                      
-    comments: string                                  
-    applyTo: string ('parent')                        [parent, all, children, variable]
-    defaultValue: string                              
-    match: integer                                    [0..9223372036854775807]
-    variable: string                                  
-    expression: string                                
-    namespaces: string                                
-    fragment: boolean                                 
+        comments: string
+        name: string
+        enabled: boolean (true)
+        applyTo: string ('parent')                        [parent, all, children, variable]
+        defaultValue: string
+        match: integer                                    [0..9223372036854775807]
+        variable: string
+        expression: string
+        namespaces: string
+        fragment: boolean
 ) {
 }
 ```
