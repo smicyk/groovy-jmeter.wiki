@@ -37,11 +37,11 @@ ajp (
     enabled: boolean (true)                           
     autoRedirects: boolean                            
     followRedirects: boolean (true)                   
+    port: integer                                     [1..65535]
     method: string                                    
     encoding: string                                  
     multipart: boolean                                
     keepAlive: boolean (true)                         
-    port: integer                                     [1..65535]
     protocol: string                                  
     path: string                                      
     domain: string                                    
@@ -50,7 +50,7 @@ ajp (
 ) {
 }
 ```
-#### [resources](#resources)
+#### [resources](#ajp_resources)
 Defines 'AJP Request' resources configuration
 ```groovy
 resources (
@@ -409,7 +409,7 @@ defaults (
 ) {
 }
 ```
-#### [proxy](#proxy)
+#### [proxy](#defaults_proxy)
 Defines 'HTTP Request Defaults' Proxy configuration
 ```groovy
 proxy (
@@ -421,7 +421,7 @@ proxy (
 ) {
 }
 ```
-#### [resources](#resources)
+#### [resources](#defaults_resources)
 Defines 'HTTP Request Defaults' resources configuration
 ```groovy
 resources (
@@ -431,7 +431,7 @@ resources (
 ) {
 }
 ```
-#### [source](#source)
+#### [source](#defaults_source)
 Defines 'HTTP Request Defaults' source configuration
 ```groovy
 source (
@@ -440,7 +440,7 @@ source (
 ) {
 }
 ```
-#### [timeout](#timeout)
+#### [timeout](#defaults_timeout)
 Defines 'HTTP Request Defaults' timeout configuration
 ```groovy
 timeout (
@@ -705,11 +705,11 @@ http (
     enabled: boolean (true)                           
     autoRedirects: boolean                            
     followRedirects: boolean (true)                   
+    port: integer                                     [1..65535]
     method: string                                    
     encoding: string                                  
     multipart: boolean                                
     keepAlive: boolean (true)                         
-    port: integer                                     [1..65535]
     protocol: string                                  
     path: string                                      
     domain: string                                    
@@ -719,7 +719,7 @@ http (
 ) {
 }
 ```
-#### [proxy](#proxy)
+#### [proxy](#http_proxy)
 Defines 'HTTP Request' proxy configuration
 ```groovy
 proxy (
@@ -731,7 +731,7 @@ proxy (
 ) {
 }
 ```
-#### [resources](#resources)
+#### [resources](#http_resources)
 Defines 'HTTP Request' resources configuration
 ```groovy
 resources (
@@ -741,7 +741,7 @@ resources (
 ) {
 }
 ```
-#### [source](#source)
+#### [source](#http_source)
 Defines 'HTTP Request' source configuration
 ```groovy
 source (
@@ -750,7 +750,7 @@ source (
 ) {
 }
 ```
-#### [timeout](#timeout)
+#### [timeout](#http_timeout)
 Defines 'HTTP Request' timeout configuration
 ```groovy
 timeout (
@@ -790,7 +790,7 @@ jdbc (
 ) {
 }
 ```
-#### [autocommit](#autocommit)
+#### [autocommit](#jdbc_autocommit)
 Defines autocommit 'JDBC Request' sampler
 ```groovy
 autocommit (
@@ -798,7 +798,7 @@ autocommit (
 ) {
 }
 ```
-#### [callable](#callable)
+#### [callable](#jdbc_callable)
 Defines query properties part of 'JDBC Request' sampler (callable type)
 ```groovy
 callable (
@@ -811,7 +811,7 @@ callable (
 ) {
 }
 ```
-#### [commit](#commit)
+#### [commit](#jdbc_commit)
 Defines commit 'JDBC Request' sampler
 ```groovy
 commit (
@@ -829,7 +829,7 @@ jdbc_config (
 ) {
 }
 ```
-#### [connection](#connection)
+#### [connection](#jdbc_connection)
 Defines 'JDBC Connection' element
 ```groovy
 connection (
@@ -841,7 +841,7 @@ connection (
 ) {
 }
 ```
-#### [execute](#execute)
+#### [execute](#jdbc_execute)
 Defines query properties part of 'JDBC Request' sampler (update and prepared update type)
 ```groovy
 execute (
@@ -855,7 +855,7 @@ execute (
 ) {
 }
 ```
-#### [init](#init)
+#### [init](#jdbc_init)
 Defines 'JDBC Init' element
 ```groovy
 init (
@@ -864,7 +864,7 @@ init (
 ) {
 }
 ```
-#### [param](#param)
+#### [param](#jdbc_param)
 Defines JDBC Query paratemter
 ```groovy
 param (
@@ -880,7 +880,7 @@ params (
 ) {
 }
 ```
-#### [pool](#pool)
+#### [pool](#jdbc_pool)
 Defines 'JDBC Pool' element
 ```groovy
 pool (
@@ -915,7 +915,7 @@ jdbc_preprocessor (
 ) {
 }
 ```
-#### [query](#query)
+#### [query](#jdbc_query)
 Defines query properties part of 'JDBC Request' sampler (select and prepared update
 ```groovy
 query (
@@ -940,14 +940,14 @@ jdbc_request (
 ) {
 }
 ```
-#### [rollback](#rollback)
+#### [rollback](#jdbc_rollback)
 Defines rollback 'JDBC Request' sampler
 ```groovy
 rollback (
 ) {
 }
 ```
-#### [validation](#validation)
+#### [validation](#jdbc_validation)
 Defines 'JDBC Validation' element
 ```groovy
 validation (
@@ -981,10 +981,10 @@ jsrassertion (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
@@ -996,10 +996,10 @@ jsrlistener (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
@@ -1011,10 +1011,10 @@ jsrpostprocessor (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
@@ -1026,10 +1026,10 @@ jsrpreprocessor (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
@@ -1041,10 +1041,10 @@ jsrsampler (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
@@ -1056,10 +1056,10 @@ jsrtimer (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
+    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
     file: string                                      
-    language: string ('groovy')                       [groovy]
 ) {
 }
 ```
