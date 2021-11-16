@@ -37,16 +37,62 @@ ajp (
     enabled: boolean (true)                           
     autoRedirects: boolean                            
     followRedirects: boolean (true)                   
-    port: integer                                     [1..65535]
     method: string                                    
     encoding: string                                  
     multipart: boolean                                
     keepAlive: boolean (true)                         
     protocol: string                                  
     path: string                                      
+    port: integer                                     [1..65535]
     domain: string                                    
     browserCompatibleMultipart: boolean               
     saveAsMD5: boolean                                
+) {
+}
+```
+#### [body](#ajp_body)
+Defines body for 'AJP Request' sampler
+```groovy
+body (
+    file: string                                      
+    inline: string                                    
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [file](#ajp_file)
+Defines single file upload for 'AJP Request' sampler
+```groovy
+file (
+    file: string                                      
+    name: object                                      
+    type: boolean                                     
+) {
+}
+```
+#### [files](#ajp_files)
+Defines files upload for 'AJP Request' sampler
+```groovy
+files (
+) {
+}
+```
+#### [param](#ajp_param)
+Defines single parameter for 'AJP Request' sampler
+```groovy
+param (
+    name: string                                      
+    value: object                                     
+    encoded: boolean                                  
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [params](#ajp_params)
+Defines parameters for 'AJP Request' sampler
+```groovy
+params (
+    values: map                                       
 ) {
 }
 ```
@@ -57,23 +103,6 @@ resources (
     parallel: integer (6)                             
     urlInclude: string                                
     urlExclude: string                                
-) {
-}
-```
-#### [argument](#argument)
-Defines single user variable in arguments
-```groovy
-argument (
-    name: string                                      
-    value: string                                     
-) {
-}
-```
-#### [arguments](#arguments)
-Defines user variables element inside a test plan
-```groovy
-arguments (
-    values: map                                       
 ) {
 }
 ```
@@ -208,6 +237,23 @@ backend (
 ) {
 }
 ```
+#### [argument](#backend_argument)
+Defines single user variable in arguments
+```groovy
+argument (
+    name: string                                      
+    value: string                                     
+) {
+}
+```
+#### [arguments](#backend_arguments)
+Defines user variables element inside a backend listener
+```groovy
+arguments (
+    values: map                                       
+) {
+}
+```
 #### [before](#before)
 Defines setup group ('SetUp Group') element
 ```groovy
@@ -224,16 +270,6 @@ before (
     loops: integer (1)                                [1..9223372036854775807]
     forever: boolean                                  
     onError: string ('continue')                      [continue, start_next, stop_user, stop_test, stop_now]
-) {
-}
-```
-#### [body](#body)
-Defines body for 'HTTP Request' sampler
-```groovy
-body (
-    file: string                                      
-    inline: string                                    
-    encoding: string ('UTF-8')                        
 ) {
 }
 ```
@@ -406,6 +442,35 @@ defaults (
     encoding: string                                  
     impl: string                                      
     saveAsMD5: boolean                                
+) {
+}
+```
+#### [body](#defaults_body)
+Defines body for 'HTTP Request Defaults' config
+```groovy
+body (
+    file: string                                      
+    inline: string                                    
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [param](#defaults_param)
+Defines single parameter for 'HTTP Request Defaults' config
+```groovy
+param (
+    name: string                                      
+    value: object                                     
+    encoded: boolean                                  
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [params](#defaults_params)
+Defines parameters for 'HTTP Request Defaults' config
+```groovy
+params (
+    values: map                                       
 ) {
 }
 ```
@@ -599,23 +664,6 @@ execute_while (
 ) {
 }
 ```
-#### [file](#file)
-Defines single file upload for 'HTTP Request' sampler
-```groovy
-file (
-    file: string                                      
-    name: object                                      
-    type: boolean                                     
-) {
-}
-```
-#### [files](#files)
-Defines files upload for 'HTTP Request' sampler
-```groovy
-files (
-) {
-}
-```
 #### [flow](#flow)
 Defines 'Flow Control Action' sampler
 ```groovy
@@ -653,6 +701,83 @@ gaussian_timer (
     enabled: boolean (true)                           
     delay: long (100)                                 [0..9223372036854775807]
     range: double (300.0)                             [0..9223372036854775807]
+) {
+}
+```
+#### [graphql](#graphql)
+Defines 'GraphQL HTTP Request' sampler
+```groovy
+graphql (
+    name: string                                      
+    comments: string                                  
+    enabled: boolean (true)                           
+    method: string ('POST')                           [POST, GET]
+    protocol: string                                  
+    domain: string                                    
+    port: integer                                     [1..65535]
+    path: string                                      
+    encoding: string                                  
+    autoRedirects: boolean                            
+    followRedirects: boolean                          
+    keepAlive: boolean (true)                         
+    impl: string                                      [java, http]
+    saveAsMD5: boolean                                
+) {
+}
+```
+#### [execute](#graphql_execute)
+Defines 'GraphQL HTTP Request' execute configuration
+```groovy
+execute (
+    inline: string                                    
+    file: string                                      
+) {
+}
+```
+#### [operation](#graphql_operation)
+Defines 'GraphQL HTTP Request' operation configuration
+```groovy
+operation (
+    name: string                                      
+) {
+}
+```
+#### [proxy](#graphql_proxy)
+Defines 'GraphQL HTTP Request' proxy configuration
+```groovy
+proxy (
+    scheme: string                                    
+    host: string                                      
+    port: string                                      
+    username: string                                  
+    password: string                                  
+) {
+}
+```
+#### [source](#graphql_source)
+Defines 'GraphQL HTTP Request' source configuration
+```groovy
+source (
+    type: string                                      
+    address: string                                   
+) {
+}
+```
+#### [timeout](#graphql_timeout)
+Defines 'GraphQL HTTP Request' timeout configuration
+```groovy
+timeout (
+    connect: integer                                  [1..9223372036854775807]
+    response: integer                                 [1..9223372036854775807]
+) {
+}
+```
+#### [variables](#graphql_variables)
+Defines 'GraphQL HTTP Request' variables configuration
+```groovy
+variables (
+    inline: string                                    
+    file: string                                      
 ) {
 }
 ```
@@ -705,17 +830,63 @@ http (
     enabled: boolean (true)                           
     autoRedirects: boolean                            
     followRedirects: boolean (true)                   
-    port: integer                                     [1..65535]
     method: string                                    
     encoding: string                                  
     multipart: boolean                                
     keepAlive: boolean (true)                         
     protocol: string                                  
     path: string                                      
+    port: integer                                     [1..65535]
     domain: string                                    
     browserCompatibleMultipart: boolean               
     impl: string                                      [java, http]
     saveAsMD5: boolean                                
+) {
+}
+```
+#### [body](#http_body)
+Defines body for 'HTTP Request' sampler
+```groovy
+body (
+    file: string                                      
+    inline: string                                    
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [file](#http_file)
+Defines single file upload for 'HTTP Request' sampler
+```groovy
+file (
+    file: string                                      
+    name: object                                      
+    type: boolean                                     
+) {
+}
+```
+#### [files](#http_files)
+Defines files upload for 'HTTP Request' sampler
+```groovy
+files (
+) {
+}
+```
+#### [param](#http_param)
+Defines single parameter for 'HTTP Request' sampler
+```groovy
+param (
+    name: string                                      
+    value: object                                     
+    encoded: boolean                                  
+    encoding: string ('UTF-8')                        
+) {
+}
+```
+#### [params](#http_params)
+Defines parameters for 'HTTP Request' sampler
+```groovy
+params (
+    values: map                                       
 ) {
 }
 ```
@@ -873,7 +1044,7 @@ param (
 ) {
 }
 ```
-#### [params](#params)
+#### [params](#jdbc_params)
 Defines JDBC Query parameters
 ```groovy
 params (
@@ -981,9 +1152,9 @@ jsrassertion (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -996,9 +1167,9 @@ jsrlistener (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -1011,9 +1182,9 @@ jsrpostprocessor (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -1026,9 +1197,9 @@ jsrpreprocessor (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -1041,9 +1212,9 @@ jsrsampler (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -1056,9 +1227,9 @@ jsrtimer (
     comments: string                                  
     enabled: boolean (true)                           
     inline: string                                    
-    language: string ('groovy')                       [groovy]
     parameters: string                                
     cacheKey: boolean (true)                          
+    language: string ('groovy')                       [groovy]
     file: string                                      
 ) {
 }
@@ -1087,25 +1258,6 @@ loop (
 ) {
 }
 ```
-#### [param](#param)
-Defines single parameter for 'HTTP Request' sampler
-```groovy
-param (
-    name: string                                      
-    value: object                                     
-    encoded: boolean                                  
-    encoding: string ('UTF-8')                        
-) {
-}
-```
-#### [params](#params)
-Defines parameters for 'HTTP Request' sampler
-```groovy
-params (
-    values: map                                       
-) {
-}
-```
 #### [plan](#plan)
 Defines 'Test Plan' element
 ```groovy
@@ -1115,8 +1267,25 @@ plan (
     enabled: boolean (true)                           
     serialized: boolean                               
     functionalMode: boolean                           
-    tearDownOnShutdown: boolean                       
+    tearDownOnShutdown: boolean (true)                
     classpath: string                                 
+) {
+}
+```
+#### [argument](#plan_argument)
+Defines single user variable in arguments
+```groovy
+argument (
+    name: string                                      
+    value: string                                     
+) {
+}
+```
+#### [arguments](#plan_arguments)
+Defines user variables element inside a test plan
+```groovy
+arguments (
+    values: map                                       
 ) {
 }
 ```
