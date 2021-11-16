@@ -2,6 +2,8 @@
 ### Plan
 
 - [plan](https://github.com/smicyk/groovy-jmeter/wiki/reference#plan) - defines 'Test Plan' element
+  - [argument](https://github.com/smicyk/groovy-jmeter/wiki/reference#plan_argument) - defines single user variable in arguments
+  - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#plan_arguments) - defines user variables element inside a test plan
 
 ### Group
 
@@ -32,10 +34,27 @@
 ### Sampler
 
 - [ajp](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp) - defines 'AJP Request' sampler
+  - [body](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_body) - defines body for 'AJP Request' sampler
+  - [file](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_file) - defines single file upload for 'AJP Request' sampler
+  - [files](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_files) - defines files upload for 'AJP Request' sampler
+  - [param](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_param) - defines single parameter for 'AJP Request' sampler
+  - [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_params) - defines parameters for 'AJP Request' sampler
   - [resources](https://github.com/smicyk/groovy-jmeter/wiki/reference#ajp_resources) - defines 'AJP Request' resources configuration
 - [debug](https://github.com/smicyk/groovy-jmeter/wiki/reference#debug) - defines 'Debug' sampler
 - [flow](https://github.com/smicyk/groovy-jmeter/wiki/reference#flow) - defines 'Flow Control Action' sampler
+- [graphql](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql) - defines 'GraphQL HTTP Request' sampler
+  - [execute](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_execute) - defines 'GraphQL HTTP Request' execute configuration
+  - [operation](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_operation) - defines 'GraphQL HTTP Request' operation configuration
+  - [proxy](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_proxy) - defines 'GraphQL HTTP Request' proxy configuration
+  - [source](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_source) - defines 'GraphQL HTTP Request' source configuration
+  - [timeout](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_timeout) - defines 'GraphQL HTTP Request' timeout configuration
+  - [variables](https://github.com/smicyk/groovy-jmeter/wiki/reference#graphql_variables) - defines 'GraphQL HTTP Request' variables configuration
 - [http](https://github.com/smicyk/groovy-jmeter/wiki/reference#http) - defines 'HTTP Request' sampler
+  - [body](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_body) - defines body for 'HTTP Request' sampler
+  - [file](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_file) - defines single file upload for 'HTTP Request' sampler
+  - [files](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_files) - defines files upload for 'HTTP Request' sampler
+  - [param](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_param) - defines single parameter for 'HTTP Request' sampler
+  - [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_params) - defines parameters for 'HTTP Request' sampler
   - [proxy](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_proxy) - defines 'HTTP Request' proxy configuration
   - [resources](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_resources) - defines 'HTTP Request' resources configuration
   - [source](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_source) - defines 'HTTP Request' source configuration
@@ -93,6 +112,9 @@
 - [counter](https://github.com/smicyk/groovy-jmeter/wiki/reference#counter) - defines 'Counter' config element
 - [csv](https://github.com/smicyk/groovy-jmeter/wiki/reference#csv) - defines 'CSV Data Set Config' config element
 - [defaults](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults) - defines 'HTTP Request Defaults' config element
+  - [body](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_body) - defines body for 'HTTP Request Defaults' config
+  - [param](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_param) - defines single parameter for 'HTTP Request Defaults' config
+  - [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_params) - defines parameters for 'HTTP Request Defaults' config
   - [proxy](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_proxy) - defines 'HTTP Request Defaults' Proxy configuration
   - [resources](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_resources) - defines 'HTTP Request Defaults' resources configuration
   - [source](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_source) - defines 'HTTP Request Defaults' source configuration
@@ -109,6 +131,7 @@
   - [execute](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_execute) - defines query properties part of 'JDBC Request' sampler (update and prepared update type)
   - [init](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_init) - defines 'JDBC Init' element
   - [param](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_param) - defines JDBC Query paratemter
+  - [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_params) - defines JDBC Query parameters
   - [pool](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_pool) - defines 'JDBC Pool' element
   - [query](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_query) - defines query properties part of 'JDBC Request' sampler (select and prepared update
   - [rollback](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_rollback) - defines rollback 'JDBC Request' sampler
@@ -123,6 +146,8 @@
 
 - [aggregate](https://github.com/smicyk/groovy-jmeter/wiki/reference#aggregate) - defines 'Aggregate Report' element
 - [backend](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend) - defines 'Backend Listener' element
+  - [argument](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend_argument) - defines single user variable in arguments
+  - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend_arguments) - defines user variables element inside a backend listener
 - [jsrlistener](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrlistener) - defines 'JSR223 Listener' element
 - [summary](https://github.com/smicyk/groovy-jmeter/wiki/reference#summary) - defines 'Summary Report' element
 
@@ -134,12 +159,4 @@
 
 ### Other
 
-- [argument](https://github.com/smicyk/groovy-jmeter/wiki/reference#argument) - defines single user variable in arguments
-- [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#arguments) - defines user variables element inside a test plan
-- [body](https://github.com/smicyk/groovy-jmeter/wiki/reference#body) - defines body for 'HTTP Request' sampler
-- [file](https://github.com/smicyk/groovy-jmeter/wiki/reference#file) - defines single file upload for 'HTTP Request' sampler
-- [files](https://github.com/smicyk/groovy-jmeter/wiki/reference#files) - defines files upload for 'HTTP Request' sampler
 - [insert](https://github.com/smicyk/groovy-jmeter/wiki/reference#insert) - defines insert element for external script
-- [param](https://github.com/smicyk/groovy-jmeter/wiki/reference#param) - defines single parameter for 'HTTP Request' sampler
-- [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#params) - defines JDBC Query parameters
-- [params](https://github.com/smicyk/groovy-jmeter/wiki/reference#params) - defines parameters for 'HTTP Request' sampler
