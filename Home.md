@@ -78,6 +78,7 @@
 ### Extractor
 
 - [extract_css](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_css) - defines 'CSS Selector Extractor' element
+- [extract_jmes](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_jmes) - defines 'JSON JMES Extractor' element
 - [extract_json](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_json) - defines 'JSON Extractor' element
 - [extract_regex](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_regex) - defines 'Regular Expression Extractor' element
 - [extract_xpath](https://github.com/smicyk/groovy-jmeter/wiki/reference#extract_xpath) - defines 'XPath2 Extractor' element
@@ -95,6 +96,7 @@
 ### Assertion
 
 - [assert_duration](https://github.com/smicyk/groovy-jmeter/wiki/reference#assert_duration) - defines 'Duration Assertion' element
+- [assert_jmes](https://github.com/smicyk/groovy-jmeter/wiki/reference#assert_jmes) - defines 'JSON JMES Assertion' element
 - [assert_json](https://github.com/smicyk/groovy-jmeter/wiki/reference#assert_json) - defines 'JSON Assertion' element
 - [assert_md5hex](https://github.com/smicyk/groovy-jmeter/wiki/reference#assert_md5hex) - defines 'MD5Hex Assertion' element
 - [assert_response](https://github.com/smicyk/groovy-jmeter/wiki/reference#assert_response) - defines 'Response Assertion' element
@@ -150,6 +152,7 @@
   - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend_arguments) - defines user variables element inside a backend listener
 - [jsrlistener](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrlistener) - defines 'JSR223 Listener' element
 - [summary](https://github.com/smicyk/groovy-jmeter/wiki/reference#summary) - defines 'Summary Report' element
+- [view](https://github.com/smicyk/groovy-jmeter/wiki/reference#view) - defines 'View Result Tree' element
 
 ### Check
 
