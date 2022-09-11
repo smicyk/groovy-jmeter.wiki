@@ -336,6 +336,7 @@ cache (
 Defines simplified version of request assertions
 ```groovy
 check_request (
+    enabled: boolean (true)
     applyTo: string ('all')                           [all, parent, children, variable]
 ) {
 }
@@ -344,6 +345,7 @@ check_request (
 Defines simplified version of response assertions
 ```groovy
 check_response (
+    enabled: boolean (true)
     applyTo: string ('all')                           [all, parent, children, variable]
 ) {
 }
@@ -352,6 +354,7 @@ check_response (
 Defines simplified version of 'Size Assertion' element
 ```groovy
 check_size (
+    enabled: boolean (true)
     applyTo: string ('all')                           [all, parent, children, variable]
 ) {
 }
@@ -467,8 +470,22 @@ debug (
     comments: string
     enabled: boolean (true)
     displayJMeterProperties: boolean
-    displayJMeterVariables: boolean
+    displayJMeterVariables: boolean (true)
     displaySystemProperties: boolean
+) {
+}
+```
+#### [debug_postprocessor](#debug_postprocessor)
+Defines 'Debug PostProcessor' element
+```groovy
+debug_postprocessor (
+    name: string
+    comments: string
+    enabled: boolean (true)
+    displayJMeterProperties: boolean
+    displayJMeterVariables: boolean (true)
+    displaySystemProperties: boolean
+    displaySamplerProperties: boolean (true)
 ) {
 }
 ```
@@ -573,7 +590,7 @@ dns (
 ) {
 }
 ```
-#### [host](#host)
+#### [host](#dns_host)
 Defines static table host
 ```groovy
 host (
@@ -984,10 +1001,38 @@ include (
 }
 ```
 #### [insert](#insert)
-Defines insert element for external script
+Defines insert element for external groovy script
 ```groovy
 insert (
     file: string
+) {
+}
+```
+#### [java_request](#java_request)
+Defines 'Java Request' element
+```groovy
+java_request (
+    name: string
+    comments: string
+    enabled: boolean (true)
+    classname: string
+) {
+}
+```
+#### [argument](#java_request_argument)
+Defines single user variable in arguments
+```groovy
+argument (
+    name: string
+    value: string
+) {
+}
+```
+#### [arguments](#java_request_arguments)
+Defines user variables element inside a java_request listener
+```groovy
+arguments (
+    values: map
 ) {
 }
 ```
@@ -1032,7 +1077,7 @@ commit (
 }
 ```
 #### [jdbc_config](#jdbc_config)
-Defines 'JDBC Config' element
+Defines 'JDBC Connection Configuration' element
 ```groovy
 jdbc_config (
     name: string
@@ -1315,6 +1360,20 @@ loop (
 ) {
 }
 ```
+#### [schedule](#schedule)
+Defines users group ('Open Model Thread Group') element
+```groovy
+schedule (
+    name: string
+    comments: string
+    enabled: boolean (true)
+    inline: string
+    file: string
+    seed: integer                                     [0..9223372036854775807]
+    onError: string ('continue')                      [continue, start_next, stop_user, stop_test, stop_now]
+) {
+}
+```
 #### [plan](#plan)
 Defines 'Test Plan' element
 ```groovy
@@ -1422,7 +1481,7 @@ section (
 }
 ```
 #### [simple](#simple)
-Defines 'Loop' controller
+Defines 'Simple' controller
 ```groovy
 simple (
     name: string
@@ -1518,7 +1577,7 @@ transaction (
 }
 ```
 #### [uniform_timer](#uniform_timer)
-Defines 'Uniform Timer' element
+Defines 'Uniform Random Timer' element
 ```groovy
 uniform_timer (
     name: string
@@ -1551,7 +1610,7 @@ variables (
 }
 ```
 #### [view](#view)
-Defines 'View Result Tree' element
+Defines 'View Results Tree' element
 ```groovy
 view (
     name: string

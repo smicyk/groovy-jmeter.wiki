@@ -10,6 +10,7 @@
 - [after](https://github.com/smicyk/groovy-jmeter/wiki/reference#after) - defines tear down group ('TearDown Group') element
 - [before](https://github.com/smicyk/groovy-jmeter/wiki/reference#before) - defines setup group ('SetUp Group') element
 - [group](https://github.com/smicyk/groovy-jmeter/wiki/reference#group) - defines users group ('Thread Group') element
+- [schedule](https://github.com/smicyk/groovy-jmeter/wiki/reference#schedule) - defines users group ('Open Model Thread Group') element
 
 ### Controller
 
@@ -28,7 +29,7 @@
 - [include](https://github.com/smicyk/groovy-jmeter/wiki/reference#include) - defines 'Include' controller
 - [loop](https://github.com/smicyk/groovy-jmeter/wiki/reference#loop) - defines 'Loop' controller
 - [section](https://github.com/smicyk/groovy-jmeter/wiki/reference#section) - defines 'Critical Section' controller
-- [simple](https://github.com/smicyk/groovy-jmeter/wiki/reference#simple) - defines 'Loop' controller
+- [simple](https://github.com/smicyk/groovy-jmeter/wiki/reference#simple) - defines 'Simple' controller
 - [transaction](https://github.com/smicyk/groovy-jmeter/wiki/reference#transaction) - defines 'Transaction' controller
 
 ### Sampler
@@ -59,6 +60,9 @@
   - [resources](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_resources) - defines 'HTTP Request' resources configuration
   - [source](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_source) - defines 'HTTP Request' source configuration
   - [timeout](https://github.com/smicyk/groovy-jmeter/wiki/reference#http_timeout) - defines 'HTTP Request' timeout configuration
+- [java_request](https://github.com/smicyk/groovy-jmeter/wiki/reference#java_request) - defines 'Java Request' element
+  - [argument](https://github.com/smicyk/groovy-jmeter/wiki/reference#java_request_argument) - defines single user variable in arguments
+  - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#java_request_arguments) - defines user variables element inside a java_request listener
 - [jdbc_request](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_request) - defines 'JDBC Request' sampler
 - [jsrsampler](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrsampler) - defines 'JSR223' sampler
 
@@ -73,7 +77,7 @@
 - [synchronizing_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#synchronizing_timer) - defines 'Synchronizing Timer' element
 - [throughput](https://github.com/smicyk/groovy-jmeter/wiki/reference#throughput) - defines 'Throughput' element
 - [timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#timer) - defines 'Timer' element
-- [uniform_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#uniform_timer) - defines 'Uniform Timer' element
+- [uniform_timer](https://github.com/smicyk/groovy-jmeter/wiki/reference#uniform_timer) - defines 'Uniform Random Timer' element
 
 ### Extractor
 
@@ -85,6 +89,7 @@
 
 ### Postprocessor
 
+- [debug_postprocessor](https://github.com/smicyk/groovy-jmeter/wiki/reference#debug_postprocessor) - defines 'Debug PostProcessor' element
 - [jdbc_postprocessor](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_postprocessor) - defines 'JDBC PostProcessor' element
 - [jsrpostprocessor](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrpostprocessor) - defines 'JSR223 PostProcessor' element
 
@@ -122,9 +127,9 @@
   - [source](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_source) - defines 'HTTP Request Defaults' source configuration
   - [timeout](https://github.com/smicyk/groovy-jmeter/wiki/reference#defaults_timeout) - defines 'HTTP Request Defaults' timeout configuration
 - [dns](https://github.com/smicyk/groovy-jmeter/wiki/reference#dns) - defines 'DNS Cache Manager' element
+  - [host](https://github.com/smicyk/groovy-jmeter/wiki/reference#dns_host) - defines static table host
 - [header](https://github.com/smicyk/groovy-jmeter/wiki/reference#header) - defines single header
 - [headers](https://github.com/smicyk/groovy-jmeter/wiki/reference#headers) - defines 'HTTP Header Manager' config element
-- [host](https://github.com/smicyk/groovy-jmeter/wiki/reference#host) - defines static table host
 - [jdbc](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc) - defines 'JDBC Config' or 'JDBC Request' element
   - [autocommit](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_autocommit) - defines autocommit 'JDBC Request' sampler
   - [callable](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_callable) - defines query properties part of 'JDBC Request' sampler (callable type)
@@ -138,7 +143,7 @@
   - [query](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_query) - defines query properties part of 'JDBC Request' sampler (select and prepared update
   - [rollback](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_rollback) - defines rollback 'JDBC Request' sampler
   - [validation](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_validation) - defines 'JDBC Validation' element
-- [jdbc_config](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_config) - defines 'JDBC Config' element
+- [jdbc_config](https://github.com/smicyk/groovy-jmeter/wiki/reference#jdbc_config) - defines 'JDBC Connection Configuration' element
 - [login](https://github.com/smicyk/groovy-jmeter/wiki/reference#login) - defines 'Login Config Element' config element
 - [random](https://github.com/smicyk/groovy-jmeter/wiki/reference#random) - defines 'Random Variable' config element
 - [variable](https://github.com/smicyk/groovy-jmeter/wiki/reference#variable) - defines single user variable
@@ -152,7 +157,7 @@
   - [arguments](https://github.com/smicyk/groovy-jmeter/wiki/reference#backend_arguments) - defines user variables element inside a backend listener
 - [jsrlistener](https://github.com/smicyk/groovy-jmeter/wiki/reference#jsrlistener) - defines 'JSR223 Listener' element
 - [summary](https://github.com/smicyk/groovy-jmeter/wiki/reference#summary) - defines 'Summary Report' element
-- [view](https://github.com/smicyk/groovy-jmeter/wiki/reference#view) - defines 'View Result Tree' element
+- [view](https://github.com/smicyk/groovy-jmeter/wiki/reference#view) - defines 'View Results Tree' element
 
 ### Check
 
@@ -162,4 +167,4 @@
 
 ### Other
 
-- [insert](https://github.com/smicyk/groovy-jmeter/wiki/reference#insert) - defines insert element for external script
+- [insert](https://github.com/smicyk/groovy-jmeter/wiki/reference#insert) - defines insert element for external groovy script
