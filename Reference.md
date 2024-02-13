@@ -1005,6 +1005,7 @@ Defines insert element for external groovy script
 ```groovy
 insert (
     file: string
+    variables: map
 ) {
 }
 ```
