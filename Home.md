@@ -27,6 +27,7 @@
 - [execute_while](https://github.com/smicyk/groovy-jmeter/wiki/reference#execute_while) - defines 'While' controller
 - [for_each](https://github.com/smicyk/groovy-jmeter/wiki/reference#for_each) - defines 'ForEach' controller
 - [include](https://github.com/smicyk/groovy-jmeter/wiki/reference#include) - defines 'Include' controller
+- [include_raw](https://github.com/smicyk/groovy-jmeter/wiki/reference#include_raw) - defines 'Include' controller with raw JMX content
 - [loop](https://github.com/smicyk/groovy-jmeter/wiki/reference#loop) - defines 'Loop' controller
 - [section](https://github.com/smicyk/groovy-jmeter/wiki/reference#section) - defines 'Critical Section' controller
 - [simple](https://github.com/smicyk/groovy-jmeter/wiki/reference#simple) - defines 'Simple' controller
